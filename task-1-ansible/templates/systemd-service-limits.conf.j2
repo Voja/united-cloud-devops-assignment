@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+# Open file descriptor limit for {{ service_name }}.service.
+[Service]
+LimitNOFILE={{ nofile_soft_limit }}:{{ nofile_hard_limit }}

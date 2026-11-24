@@ -1,0 +1,120 @@
+---
+- name: Raise open file descriptor limits (kernel, PAM, systemd)
+  hosts: targets
+  become: true
+
+  tasks:
+    - name: Persist kernel-wide fs.file-max
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-nofile.conf
+        content: |
+          # Managed by Ansible (task-1-ansible) - do not edit manually
+          fs.file-max = {{ fs_file_max }}
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Read current fs.file-max
+      ansible.builtin.command: sysctl -n fs.file-max
+      register: current_file_max
+      changed_when: false
+
+    - name: Apply fs.file-max at runtime
+      ansible.builtin.command: sysctl -w fs.file-max={{ fs_file_max }}
+      when: current_file_max.stdout | int != fs_file_max | int
+      changed_when: true
+      failed_when: false  # WSL and containers may refuse runtime changes; file is still persisted
+
+    - name: Ensure pam_limits is enabled for login sessions
+      ansible.builtin.lineinfile:
+        path: /etc/pam.d/common-session
+        line: "session required pam_limits.so"
+        regexp: '^session\s+required\s+pam_limits\.so'
+        state: present
+
+    - name: Configure PAM nofile limits
+      ansible.builtin.template:
+        src: limits-nofile.conf.j2
+        dest: /etc/security/limits.d/99-nofile.conf
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Ensure systemd manager drop-in directory exists
+      ansible.builtin.file:
+        path: /etc/systemd/system.conf.d
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Configure systemd DefaultLimitNOFILE
+      ansible.builtin.template:
+        src: systemd-default-limits.conf.j2
+        dest: /etc/systemd/system.conf.d/99-nofile.conf
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Reload systemd
+
+    - name: Configure per-service LimitNOFILE
+      when: service_name | length > 0
+      block:
+        - name: Ensure service drop-in directory exists
+          ansible.builtin.file:
+            path: "/etc/systemd/system/{{ service_name }}.service.d"
+            state: directory
+            owner: root
+            group: root
+            mode: '0755'
+
+        - name: Configure per-service LimitNOFILE drop-in
+          ansible.builtin.template:
+            src: systemd-service-limits.conf.j2
+            dest: "/etc/systemd/system/{{ service_name }}.service.d/99-nofile.conf"
+            owner: root
+            group: root
+            mode: '0644'
+          notify:
+            - Reload systemd
+            - Restart service
+
+    - name: Flush handlers before verification
+      ansible.builtin.meta: flush_handlers
+
+    - name: Verify resulting limits
+      when: not ansible_check_mode
+      block:
+        - name: Read systemd DefaultLimitNOFILE
+          ansible.builtin.command: systemctl show --property=DefaultLimitNOFILE  # noqa: command-instead-of-module
+          register: systemd_default_nofile
+          changed_when: false
+
+        - name: Read kernel fs.file-max
+          ansible.builtin.command: sysctl -n fs.file-max
+          register: kernel_file_max
+          changed_when: false
+
+        - name: Read PAM limits file
+          ansible.builtin.slurp:
+            src: /etc/security/limits.d/99-nofile.conf
+          register: pam_limits_file
+
+        - name: Show resulting limits
+          ansible.builtin.debug:
+            msg: |
+              systemd: {{ systemd_default_nofile.stdout }}
+              kernel:  fs.file-max = {{ kernel_file_max.stdout }}
+              pam:     /etc/security/limits.d/99-nofile.conf
+              {{ pam_limits_file.content | b64decode }}
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Restart service
+      ansible.builtin.service:
+        name: "{{ service_name }}"
+        state: restarted
+      when: service_restart | bool and service_name | length > 0
