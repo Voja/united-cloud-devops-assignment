@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Secrets / environment
+.env
+
+# Ansible
+*.retry
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store

@@ -1,0 +1,29 @@
+# United Cloud – DevOps Engineer Assignment
+
+Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Docker and infrastructure troubleshooting tasks.
+
+## Environment
+
+- Target OS: Ubuntu Server 22.04 LTS x64
+- Developed and tested on Ubuntu (WSL2)
+
+## Repository layout
+
+| Task | Branch | Location | Status |
+|------|--------|----------|--------|
+| 1. Ansible – "Too many open files" limit | `task-1-ansible-nofile-limit` | `task-1-ansible/` | pending |
+| 2. GeoIP → SQLite Python script | `task-2-geoip-sqlite` | `task-2-geoip/` | pending |
+| 3. Docker image for the script | `task-3-docker-image` | `task-2-geoip/Dockerfile` | pending |
+| 4. Infrastructure vision | `task-4-infra-vision` | `docs/task-4-infrastructure-vision.md` | pending |
+| 5. Server down troubleshooting | `task-5-server-down` | `docs/task-5-server-down-troubleshooting.md` | pending |
+| 6. (Bonus) CPU cores troubleshooting | `task-6-cpu-cores` | `docs/task-6-cpu-cores-troubleshooting.md` | pending |
+
+## Workflow
+
+Each task is developed on its own branch and merged into `master` with a merge commit.
+
+## Task 1
+
+## Task 2
+
+## Task 3
