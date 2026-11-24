@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+# Default open file descriptor limit for all systemd-managed services.
+[Manager]
+DefaultLimitNOFILE={{ nofile_soft_limit }}:{{ nofile_hard_limit }}

@@ -1,0 +1,6 @@
+# {{ ansible_managed }}
+# Open file descriptor limits applied by pam_limits for login sessions.
+*       soft    nofile  {{ nofile_soft_limit }}
+*       hard    nofile  {{ nofile_hard_limit }}
+root    soft    nofile  {{ nofile_soft_limit }}
+root    hard    nofile  {{ nofile_hard_limit }}

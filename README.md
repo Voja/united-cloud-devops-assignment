@@ -11,7 +11,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 
 | Task | Branch | Location | Status |
 |------|--------|----------|--------|
-| 1. Ansible – "Too many open files" limit | `task-1-ansible-nofile-limit` | `task-1-ansible/` | pending |
+| 1. Ansible – "Too many open files" limit | `task-1-ansible-nofile-limit` | `task-1-ansible/` | done |
 | 2. GeoIP → SQLite Python script | `task-2-geoip-sqlite` | `task-2-geoip/` | pending |
 | 3. Docker image for the script | `task-3-docker-image` | `task-2-geoip/Dockerfile` | pending |
 | 4. Infrastructure vision | `task-4-infra-vision` | `docs/task-4-infrastructure-vision.md` | pending |
@@ -23,6 +23,13 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 Each task is developed on its own branch and merged into `master` with a merge commit.
 
 ## Task 1
+
+Ansible playbook that raises the open file descriptor limit on three layers: kernel (`fs.file-max`), PAM (`limits.d`) and systemd (`DefaultLimitNOFILE`, optional per-service `LimitNOFILE`). Details, variables and verification steps are in [task-1-ansible/README.md](task-1-ansible/README.md).
+
+```bash
+cd task-1-ansible
+ansible-playbook playbook.yml -K
+```
 
 ## Task 2
 

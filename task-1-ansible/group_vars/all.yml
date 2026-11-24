@@ -1,0 +1,13 @@
+---
+# Per-process open file descriptor limits (PAM and systemd layers)
+nofile_soft_limit: 65536
+nofile_hard_limit: 65536
+
+# Kernel-wide maximum number of open file handles (fs.file-max)
+fs_file_max: 2097152
+
+# Optional per-service systemd drop-in. Empty string = skip.
+service_name: ""
+
+# Restart the service after writing its drop-in (only if service_name is set).
+service_restart: false
