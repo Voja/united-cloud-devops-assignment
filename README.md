@@ -13,7 +13,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 |------|--------|----------|--------|
 | 1. Ansible – "Too many open files" limit | `task-1-ansible-nofile-limit` | `task-1-ansible/` | done |
 | 2. GeoIP → SQLite Python script | `task-2-geoip-sqlite` | `task-2-geoip/` | done |
-| 3. Docker image for the script | `task-3-docker-image` | `task-2-geoip/Dockerfile` | pending |
+| 3. Docker image for the script | `task-3-docker-image` | `task-3-docker/` (pointer) → `task-2-geoip/Dockerfile` | done |
 | 4. Infrastructure vision | `task-4-infra-vision` | `docs/task-4-infrastructure-vision.md` | pending |
 | 5. Server down troubleshooting | `task-5-server-down` | `docs/task-5-server-down-troubleshooting.md` | pending |
 | 6. (Bonus) CPU cores troubleshooting | `task-6-cpu-cores` | `docs/task-6-cpu-cores-troubleshooting.md` | pending |
@@ -51,3 +51,12 @@ pytest -q                          # 7 passed
 ```
 
 ## Task 3
+
+Multi-stage Docker image for the Task 2 script based on `python:3.12-alpine`, running as a non-root user. The SQLite database lives on the host via a bind mount, so data survives container recreation. Image size is 79 MB on disk and 19.2 MB compressed. Run details, `--user` rationale and health check are in [task-2-geoip/README.md](task-2-geoip/README.md#docker-task-3).
+
+```bash
+cd task-2-geoip
+docker build -t geoip-collector .
+mkdir -p data
+docker run -d --name geoip -v "$(pwd)/data:/data" --user "$(id -u):$(id -g)" geoip-collector
+```
