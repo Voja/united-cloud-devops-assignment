@@ -16,7 +16,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 | 3. Docker image for the script | `task-3-docker-image` | `task-3-docker/` (pointer) → `task-2-geoip/Dockerfile` | done |
 | 4. Infrastructure vision | `task-4-infra-vision` | `docs/task-4-infrastructure-vision.md` | done |
 | 5. Server down troubleshooting | `task-5-server-down` | `docs/task-5-server-down-troubleshooting.md` | done |
-| 6. (Bonus) CPU cores troubleshooting | `task-6-cpu-cores` | `docs/task-6-cpu-cores-troubleshooting.md` | pending |
+| 6. (Bonus) CPU cores troubleshooting | `task-6-cpu-cores` | `docs/task-6-cpu-cores-troubleshooting.md` | done |
 
 ## Workflow
 
@@ -68,3 +68,7 @@ Infrastructure vision for monitoring, provisioning, de-provisioning, backup, hyp
 ## Task 5
 
 Step-by-step troubleshooting of a remote server that is unreachable over the public network but alive on the private one, with an elaborate two-fault failure scenario: [docs/task-5-server-down-troubleshooting.md](docs/task-5-server-down-troubleshooting.md).
+
+## Task 6 (bonus)
+
+Troubleshooting a server where a few cores run at 100 % while the rest idle and the load is not from userland, from per-core classification to NIC queue and kernel fixes: [docs/task-6-cpu-cores-troubleshooting.md](docs/task-6-cpu-cores-troubleshooting.md).
