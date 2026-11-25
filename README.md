@@ -12,7 +12,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 | Task | Branch | Location | Status |
 |------|--------|----------|--------|
 | 1. Ansible – "Too many open files" limit | `task-1-ansible-nofile-limit` | `task-1-ansible/` | done |
-| 2. GeoIP → SQLite Python script | `task-2-geoip-sqlite` | `task-2-geoip/` | pending |
+| 2. GeoIP → SQLite Python script | `task-2-geoip-sqlite` | `task-2-geoip/` | done |
 | 3. Docker image for the script | `task-3-docker-image` | `task-2-geoip/Dockerfile` | pending |
 | 4. Infrastructure vision | `task-4-infra-vision` | `docs/task-4-infrastructure-vision.md` | pending |
 | 5. Server down troubleshooting | `task-5-server-down` | `docs/task-5-server-down-troubleshooting.md` | pending |
@@ -32,5 +32,22 @@ ansible-playbook playbook.yml -K
 ```
 
 ## Task 2
+
+Python script that resolves the host's public IP, fetches GeoIP data for it and stores every field the API returns in SQLite, each record with a UTC timestamp, once per minute. The schema is dynamic: each API key becomes a TEXT column and the raw JSON is kept alongside. geoplugin.net now returns HTTP 403 (paid plan), so the script keeps it as the primary endpoint and falls back to ip-api.com. Details, schema and configuration are in [task-2-geoip/README.md](task-2-geoip/README.md).
+
+```bash
+cd task-2-geoip
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python geoip_collector.py
+```
+
+Checks:
+
+```bash
+pip install -r requirements-dev.txt
+pylint geoip_collector.py tests/   # 10.00/10
+pytest -q                          # 7 passed
+```
 
 ## Task 3
