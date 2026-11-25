@@ -15,7 +15,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 | 2. GeoIP → SQLite Python script | `task-2-geoip-sqlite` | `task-2-geoip/` | done |
 | 3. Docker image for the script | `task-3-docker-image` | `task-3-docker/` (pointer) → `task-2-geoip/Dockerfile` | done |
 | 4. Infrastructure vision | `task-4-infra-vision` | `docs/task-4-infrastructure-vision.md` | done |
-| 5. Server down troubleshooting | `task-5-server-down` | `docs/task-5-server-down-troubleshooting.md` | pending |
+| 5. Server down troubleshooting | `task-5-server-down` | `docs/task-5-server-down-troubleshooting.md` | done |
 | 6. (Bonus) CPU cores troubleshooting | `task-6-cpu-cores` | `docs/task-6-cpu-cores-troubleshooting.md` | pending |
 
 ## Workflow
@@ -64,3 +64,7 @@ docker run -d --name geoip -v "$(pwd)/data:/data" --user "$(id -u):$(id -g)" geo
 ## Task 4
 
 Infrastructure vision for monitoring, provisioning, de-provisioning, backup, hypervisor and log collecting across a bare-metal Java tier and a virtualized supporting tier: [docs/task-4-infrastructure-vision.md](docs/task-4-infrastructure-vision.md).
+
+## Task 5
+
+Step-by-step troubleshooting of a remote server that is unreachable over the public network but alive on the private one, with an elaborate two-fault failure scenario: [docs/task-5-server-down-troubleshooting.md](docs/task-5-server-down-troubleshooting.md).
