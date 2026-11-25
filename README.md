@@ -6,6 +6,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 
 - Target OS: Ubuntu Server 22.04 LTS x64
 - Developed and tested on Ubuntu (WSL2)
+- Tools used for testing: ansible-core 2.16, ansible-lint 6.17, Python 3.12, pylint 4.1, pytest 9.2, Docker Engine 29.1
 
 ## Repository layout
 
@@ -20,7 +21,7 @@ Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Dock
 
 ## Workflow
 
-Each task is developed on its own branch and merged into `master` with a merge commit.
+Each task is developed on its own branch and merged into `master` through a pull request with a merge commit (PR #1–#6), so the branch history is visible in `git log --graph`.
 
 ## Task 1
 
