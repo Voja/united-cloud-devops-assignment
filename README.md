@@ -1,6 +1,8 @@
-# United Cloud – DevOps Engineer Assignment
+# Linux Ops Toolkit — Ansible, Python, Docker
 
-Solutions for the United Cloud DevOps Engineer assignment: Ansible, Python, Docker and infrastructure troubleshooting tasks.
+Built as a take-home assignment for a DevOps Engineer role; now maintained as a reference implementation.
+
+Ansible playbook for open file limits, a Python GeoIP-to-SQLite collector, its Docker image, and written answers on infrastructure design and Linux troubleshooting.
 
 ## Environment
 
